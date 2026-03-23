@@ -1,0 +1,138 @@
+/* RESET BÁSICO: elimina márgenes por defecto del navegador */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* hace que padding no rompa tamaños */
+}
+
+/* VARIABLES (colores reutilizables) */
+:root{
+    --main-color: #5cb800;
+    --box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.3);
+    --hover-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* BODY: fondo y tipografía general */
+body{
+    font-family: "Nunito", sans-serif;
+    background-color: #eaeaea;
+}
+
+/* CONTENEDOR PRINCIPAL (card) */
+.container{
+    width: 100%;              /* ocupa todo el ancho disponible */
+    max-width: 400px;         /* pero como máximo 400px */
+    margin: 100px auto;       /* centrado horizontal + espacio arriba */
+    background: #f5f5f5;      /* fondo gris claro */
+    padding: 30px;            /* espacio interior */
+    border-radius: 8px;       /* bordes redondeados */
+    box-shadow: var(--box-shadow); /* sombra */
+}
+
+/* FORMULARIO en columna */
+form{
+    display: flex;
+    flex-direction: column;
+    margin: 30px 0;
+}
+
+/* LABELS */
+form label{
+    margin: 5px 0;
+}
+
+/* INPUTS ocupan todo el ancho */
+form input{
+    width: 100%;
+}
+
+/* INPUTS de texto y contraseña */
+form input[type="text"],
+form input[type="password"]{
+    height: 50px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    padding: 0 15px;
+    font-size: 16px;
+}
+
+/* EFECTO AL HACER CLICK */
+form input:focus{
+    outline: none;
+    border: 1px solid var(--main-color);
+    background-color: #fff;
+}
+
+/* LINK "olvidé contraseña" */
+form a{
+    margin: 10px 0;
+    text-decoration: none;
+    color: var(--main-color);
+    font-weight: bold;
+}
+
+/* BOTÓN LOGIN */
+form input[type="submit"]{
+    height: 50px;
+    background: var(--main-color);
+    font-size: 18px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    box-shadow: var(--box-shadow);
+    cursor: pointer;
+}
+
+/* HOVER BOTÓN */
+form input[type="submit"]:hover{
+    box-shadow: var(--hover-shadow);
+    transform: translateY(-2px);
+}
+
+/* CONTENEDOR INFERIOR */
+.pie{
+    display: flex;
+    flex-direction: column;
+}
+
+/* TEXTO "otras cuentas" */
+.pie h3{
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* CONTENEDOR ICONOS */
+.pie .imagenes{
+    display: flex;
+    justify-content: center; /* centrados */
+    gap: 10px;               /* espacio entre ellos */
+    flex-wrap: wrap;         /* bajan si no caben */
+    margin-top: 15px;
+}
+
+/* ICONOS LOGIN */
+.pie .imagenes img{
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+/* HOVER ICONOS */
+.pie .imagenes img:hover{
+    box-shadow: var(--hover-shadow);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+/* LINK REGISTRO */
+.pie a{
+    align-self: flex-end; /* lo manda a la derecha */
+    color: var(--main-color);
+    margin-top: 15px;
+}
